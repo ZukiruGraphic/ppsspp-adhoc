@@ -1,0 +1,11 @@
+# Railway service "ppsspp-adhoc" (second service, separate from Minecraft relay).
+# After deploy, in service Settings -> Networking add THREE TCP proxies:
+#   internal 19323 (tunnel control), 27312 (adhoc), 27313 (relay)
+# Set variable RELAY_TOKEN (same secret the tunnel client uses).
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "node agent.js"
+restartPolicyType = "ON_FAILURE"
